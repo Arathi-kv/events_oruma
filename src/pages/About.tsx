@@ -1,5 +1,6 @@
 import Layout from "@/components/layout/Layout"
 import Link from "@/components/common/Link"
+import Section9 from '@/components/sections/home1/section9'
 
 const purposes = [
 	"Learn useful information for everyday life",
@@ -181,6 +182,9 @@ export default function About() {
 							</div>
 						</div>
 					</section>
+					{/*===== CTA AREA STARTS =======*/}
+						<Section9 />
+					{/*===== CTA AREA ENDS =======*/}
 				</div>
 			</Layout>
 		</>

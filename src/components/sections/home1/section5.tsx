@@ -62,9 +62,9 @@ export default function Section5() {
 										</div>
 									</div>
 									<div className="space22" />
-									<p>“Attending Innovate 2024 game-changer for my business. The insights I gained industry
-										leaders during the keynote sessions &amp; workshops were invaluable. I left the conference
-										not only with a wealth of knowledge about emerging trends.”</p>
+									<p>“We believe community events should be welcoming, practical and accessible. Our
+										programmes are designed in clear, straightforward formats so participants from different
+										backgrounds can comfortably take part.”</p>
 									<div className="space24" />
 									<div className="auhtor-area">
 										<div className="name-area">

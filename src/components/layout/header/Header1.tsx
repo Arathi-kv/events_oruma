@@ -28,10 +28,10 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isSear
 												<Link href="/faq">FAQ,s</Link>
 											</li>
 											<li>
-												<Link href="/#">Booking</Link>
+												<Link href="/booking">Booking</Link>
 											</li>
 											<li>
-												<Link href="/memories">Gallery</Link>
+												<Link href="/gallery">Gallery</Link>
 											</li>
 											<li>
 												<Link href="/contact">Contact Us</Link>

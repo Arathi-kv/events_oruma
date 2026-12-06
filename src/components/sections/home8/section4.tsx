@@ -48,7 +48,7 @@ export default function Section4() {
 											<div className="text">
 												<h5>our location</h5>
 												<div className="space14" />
-												<Link href="/#">1800 Abbot Kinney</Link>
+												<Link href="/#">Kuwait</Link>
 											</div>
 										</div>
 									</div>

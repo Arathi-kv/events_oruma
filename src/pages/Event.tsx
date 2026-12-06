@@ -1,6 +1,8 @@
 import Countdown from '@/components/elements/Countdown'
 import Layout from "@/components/layout/Layout"
 import Link from "@/components/common/Link"
+import Section9 from '@/components/sections/home1/section9'
+
 
 const programmes = [
 	{
@@ -83,9 +85,9 @@ export default function Event() {
 							<div className="row">
 								<div className="col-lg-6 m-auto">
 									<div className="heading1 text-center">
-										<h1>Programmes</h1>
+										<h1>Events</h1>
 										<div className="space20" />
-										<Link href="/">Home <i className="fa-solid fa-angle-right" /> <span>Programmes</span></Link>
+										<Link href="/">Home <i className="fa-solid fa-angle-right" /> <span>Events</span></Link>
 									</div>
 								</div>
 							</div>
@@ -188,30 +190,7 @@ export default function Event() {
 					</div>
 					{/*===== EVENT AREA ENDS =======*/}
 					{/*===== CTA AREA STARTS =======*/}
-					<div className="cta1-section-area d-lg-block d-block">
-						<div className="container">
-							<div className="row">
-								<div className="col-lg-10 m-auto">
-									<div className="cta1-main-boxarea">
-										<div className="timer-btn-area">
-										<Countdown />
-											<div className="btn-area1">
-												<Link href="/pricing-plan" className="vl-btn1">Buy Ticket</Link>
-											</div>
-										</div>
-										<ul>
-											<li>
-												<Link href="/#"><img src="/assets/img/icons/calender1.svg" alt="" />30 January 2025 - 6pm to 11:30pm</Link>
-											</li>
-											<li className="m-0">
-												<Link href="/#"><img src="/assets/img/icons/location1.svg" alt="" />Secret Location In The UK</Link>
-											</li>
-										</ul>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+					<Section9 />
 					{/*===== CTA AREA ENDS =======*/}
 					{/*===== CTA AREA STARTS =======*/}
 					<div className="cta1-section-area d-lg-none d-block">

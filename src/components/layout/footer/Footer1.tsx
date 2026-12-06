@@ -11,8 +11,8 @@ export default function Footer1() {
 							<div className="footer-logo-area">
 								<img src="/assets/img/logo/logo2.png" alt="" />
 								<div className="space16" />
-								<p>We are committed to creating a platform where business leaders, innovators, and professionals
-									can come together to exchange ideas</p>
+								<p>Culture • Learning • Wellbeing • Togetherness
+								</p>
 								<div className="space24" />
 								<ul>
 									<li>
@@ -31,17 +31,19 @@ export default function Footer1() {
 							</div>
 						</div>
 						<div className="col-lg-2 col-md-6">
-							<div className="link-content">
-								<h3>Quick Links</h3>
-								<ul>
-									<li><Link href="/about">About Us</Link></li>
-									<li><Link href="/blog">Our Blogs</Link></li>
-									<li><Link href="/event">Event Listing</Link></li>
-									<li><Link href="/pricing-plan">Pricing Plan</Link></li>
-									<li><Link href="/contact">Contact Us</Link></li>
-								</ul>
-							</div>
+						<div className="link-content">
+							<h3>Quick Links</h3>
+							<ul>
+								
+								
+								<li><Link href="/event">Events</Link></li>
+								<li><Link href="/faq">FAQs</Link></li>
+								<li><Link href="/">Booking</Link></li>
+								
+								<li><Link href="/contact">Contact Us</Link></li>
+							</ul>
 						</div>
+					</div>
 						<div className="col-lg-3 col-md-6">
 							<div className="link-content2">
 								<h3>Contact Us</h3>
@@ -51,15 +53,13 @@ export default function Footer1() {
 											7890</Link>
 									</li>
 									<li>
-										<Link href="/#"><img src="/assets/img/icons/location1.svg" alt="" />Secret Location In The
-											UK</Link>
+										<Link href="/#"><img src="/assets/img/icons/location1.svg" alt="" />Kuwait
+									</Link>
 									</li>
 									<li>
-										<Link href="/mailto:eventifyevent@gmail.com"><img src="/assets/img/icons/mail1.svg" alt="" />eventifyevent@gmail.com</Link>
+										<Link href="/mailto:orumaevent@gmail.com"><img src="/assets/img/icons/mail1.svg" alt="" />oruma@gmail.com</Link>
 									</li>
-									<li>
-										<Link href="/#"> <img src="/assets/img/icons/world1.svg" alt="" />eventifyevent.com</Link>
-									</li>
+									
 								</ul>
 							</div>
 						</div>
@@ -124,7 +124,7 @@ export default function Footer1() {
 					<div className="row">
 						<div className="col-lg-12">
 							<div className="copyright">
-								<p>© Copyright {new Date().getFullYear()} -Eventify. All Right Reserved</p>
+								<p>©  Copyright {new Date().getFullYear()} All rights reserved. Powered by <a href="https://signroots.com/" target="_blank" rel="noopener noreferrer">signrOots</a></p>
 							</div>
 						</div>
 					</div>
@@ -134,3 +134,4 @@ export default function Footer1() {
 		</>
 	)
 }
+

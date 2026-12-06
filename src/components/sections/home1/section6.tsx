@@ -59,9 +59,9 @@ export default function Section6() {
 					<div className="row">
 						<div className="col-lg-6 m-auto">
 							<div className="memory-header text-center heading2 space-margin60">
-								<h5 data-aos="fade-left" data-aos-duration={800}>last year memory</h5>
+								<h5 data-aos="fade-left" data-aos-duration={800}>Community Moments</h5>
 								<div className="space16" />
-								<h2 className="text-anime-style-3">Recent Memories 2024</h2>
+								<h2 className="text-anime-style-3">Moments of Togetherness</h2>
 							</div>
 						</div>
 					</div>
@@ -70,17 +70,17 @@ export default function Section6() {
 							<Swiper {...swiperOptions} className=" owl-carousel">
 								<SwiperSlide className="memory-boxarea">
 									<div className="img1 image-anime">
-										<img src="/assets/img/all-images/memory/memory-img1.png" alt="" />
+										<img src="/assets/img/all-images/memory/memory-img5.png" alt="" />
 									</div>
 									<div className="content-area">
 										<img src="/assets/img/icons/logo1.svg" alt="" className="logo1 keyframe5" />
 										<div className="arrow">
-											<Link href="/memories"><i className="fa-solid fa-arrow-right" /></Link>
+											<Link href="/gallery"><i className="fa-solid fa-arrow-right" /></Link>
 										</div>
 										<div className="space18" />
-										<p>Event 2024</p>
+										<p>Event </p>
 										<div className="space12" />
-										<Link href="/memories">Event Conferences</Link>
+										<Link href="/gallery">Family & Mental Wellbeing</Link>
 									</div>
 								</SwiperSlide>
 								<SwiperSlide className="memory-boxarea">
@@ -90,27 +90,27 @@ export default function Section6() {
 									<div className="content-area">
 										<img src="/assets/img/icons/logo1.svg" alt="" className="logo1 keyframe5" />
 										<div className="arrow">
-											<Link href="/memories"><i className="fa-solid fa-arrow-right" /></Link>
+											<Link href="/gallery"><i className="fa-solid fa-arrow-right" /></Link>
 										</div>
 										<div className="space18" />
-										<p>Event 2024</p>
+										<p>Event</p>
 										<div className="space12" />
-										<Link href="/memories">Event Conferences</Link>
+										<Link href="/gallery">Musical Evening</Link>
 									</div>
 								</SwiperSlide>
 								<SwiperSlide className="memory-boxarea">
 									<div className="img1 image-anime">
-										<img src="/assets/img/all-images/memory/memory-img3.png" alt="" />
+										<img src="/assets/img/all-images/memory/memory-img20.png" alt="" />
 									</div>
 									<div className="content-area">
 										<img src="/assets/img/icons/logo1.svg" alt="" className="logo1 keyframe5" />
 										<div className="arrow">
-											<Link href="/memories"><i className="fa-solid fa-arrow-right" /></Link>
+											<Link href="/gallery"><i className="fa-solid fa-arrow-right" /></Link>
 										</div>
 										<div className="space18" />
-										<p>Event 2024</p>
+										<p>Event </p>
 										<div className="space12" />
-										<Link href="/memories">Event Conferences</Link>
+										<Link href="/gallery">Event Conferences</Link>
 									</div>
 								</SwiperSlide>
 								<SwiperSlide className="memory-boxarea">
@@ -120,12 +120,12 @@ export default function Section6() {
 									<div className="content-area">
 										<img src="/assets/img/icons/logo1.svg" alt="" className="logo1 keyframe5" />
 										<div className="arrow">
-											<Link href="/memories"><i className="fa-solid fa-arrow-right" /></Link>
+											<Link href="/gallery"><i className="fa-solid fa-arrow-right" /></Link>
 										</div>
 										<div className="space18" />
-										<p>Event 2024</p>
+										<p>Event</p>
 										<div className="space12" />
-										<Link href="/memories">Event Conferences</Link>
+										<Link href="/gallery">Eid Ishal Evening</Link>
 									</div>
 								</SwiperSlide>
 							</Swiper>

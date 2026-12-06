@@ -13,7 +13,7 @@ export default function Section1() {
 						<div className="col-lg-7">
 							<div className="header5-heading">
 								<h5>
-									<span><img src="/assets/img/icons/location2.svg" alt="" /></span>Location: 1800 Abbot Kinney Blvd
+									<span><img src="/assets/img/icons/location2.svg" alt="" /></span>Location: Kuwait Blvd
 								</h5>
 								<div className="space32" />
 								<h1 className="text-anime-style-3">AI Digital</h1>

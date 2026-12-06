@@ -146,6 +146,7 @@ export default function Faq() {
 								</div>
 								<Link href="/contact" className="vl-btn1">Contact Us</Link>
 							</div>
+							
 						</div>
 					</div>
 				</div>

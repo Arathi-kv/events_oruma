@@ -22,6 +22,8 @@ import Memories from "@/pages/Memories";
 import PricingPlan from "@/pages/PricingPlan";
 import Speakers from "@/pages/Speakers";
 import SpeakersSingle from "@/pages/SpeakersSingle";
+import Gallery from "@/pages/gallery";
+import Booking from "@/pages/booking";
 
 export const router = createBrowserRouter([
     { path: "/", element: <Home /> },
@@ -43,7 +45,9 @@ export const router = createBrowserRouter([
     { path: "/index8", element: <Index8 /> },
     { path: "/index9", element: <Index9 /> },
     { path: "/memories", element: <Memories /> },
+   { path: "/gallery", element: <Gallery /> },
     { path: "/pricing-plan", element: <PricingPlan /> },
+     { path: "/booking", element: <Booking /> },
     { path: "/speakers", element: <Speakers /> },
     { path: "/speakers-single", element: <SpeakersSingle /> },
     { path: "*", element: <NotFound /> },

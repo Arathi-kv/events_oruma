@@ -1,15 +1,59 @@
-
-import Countdown from '@/components/elements/Countdown'
+import { useState } from "react"
 import Layout from "@/components/layout/Layout"
 import Link from "@/components/common/Link"
+
+
+const enquiryTypes = [
+	"Annual Ticket",
+	"Ticket Status",
+	"Healthy Lifestyle Programme",
+	"Eid Ishal Evening",
+	"Onam Musical Evening",
+	"Family & Mental Wellbeing Programme",
+	"Other Enquiry",
+]
+
+// Replace these placeholders with the official details
+const EMAIL = "orumaevnt@gmail.com"
+const PHONE = "+1 123 456 7890"
+const LOCATION = "Kuwait"
+const HOURS = "10 Am-6 Pm"
+
 export default function Contact() {
+	const [form, setForm] = useState({ name: "", mobile: "", email: "", type: enquiryTypes[0], message: "" })
+	const [errors, setErrors] = useState<Record<string, string>>({})
+	const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
+	const set = (key: string, value: string) => setForm((f) => ({ ...f, [key]: value }))
+
+	const handleSubmit = async (e: React.FormEvent) => {
+		e.preventDefault()
+		const err: Record<string, string> = {}
+		if (!form.name.trim()) err.name = "Please enter your name."
+		if (form.mobile.replace(/\D/g, "").length < 8) err.mobile = "Please enter a valid contact number."
+		if (!/^\S+@\S+\.\S+$/.test(form.email)) err.email = "Please enter a valid email address."
+		if (!form.message.trim()) err.message = "Please tell us how we can help."
+		setErrors(err)
+		if (Object.keys(err).length) return
+		setStatus("sending")
+		try {
+			// TODO: send `form` (name, mobile, email, type, message) to your backend / email service here
+			await new Promise((r) => setTimeout(r, 500))
+			setStatus("sent")
+		} catch {
+			setStatus("error")
+		}
+	}
+
+	// the template adds margin-top:16px to inputs, so field labels pull up by 8px
+	const label: React.CSSProperties = { display: "block", fontWeight: 700, marginTop: 16, marginBottom: -8 }
+	const groupLabel: React.CSSProperties = { display: "block", fontWeight: 700, marginTop: 16, marginBottom: 12 }
+	const error: React.CSSProperties = { display: "block", color: "#d93025", fontSize: 14, marginTop: 6 }
 
 	return (
 		<>
-
 			<Layout headerStyle={1} footerStyle={1}>
 				<div>
-					<div className="inner-page-header" style={{ backgroundImage: 'url(assets/img/bg/header-bg12.png)' }}>
+					<div className="inner-page-header" style={{ backgroundImage: 'url(/assets/img/bg/header-bg12.png)' }}>
 						<div className="container">
 							<div className="row">
 								<div className="col-lg-6 m-auto">
@@ -23,7 +67,7 @@ export default function Contact() {
 						</div>
 					</div>
 					{/*===== HERO AREA ENDS =======*/}
-					{/*===== CONTACT AREA STARTS =======*/}
+					{/*===== CONTACT FORM STARTS =======*/}
 					<div className="contact-inner-section sp1">
 						<div className="container">
 							<div className="row">
@@ -34,48 +78,94 @@ export default function Contact() {
 								</div>
 								<div className="col-lg-6" data-aos="zoom-in" data-aos-duration={1000}>
 									<div className="contact4-boxarea">
-										<h3 className="text-anime-style-3">Get In Touch Now</h3>
-										<div className="space8" />
-										<div className="row">
-											<div className="col-lg-6 col-md-6">
-												<div className="input-area">
-													<input type="text" placeholder="Name" />
+										{status === "sent" ? (
+											<>
+												<h3>Enquiry sent</h3>
+												<div className="space8" />
+												<p>Thank you, {form.name.split(" ")[0]}. The Oruma Events team will get back to you soon.</p>
+											</>
+										) : (
+											<form onSubmit={handleSubmit} noValidate>
+												<h3 className="text-anime-style-3">We&apos;re Here to Help</h3>
+												<div className="space8" />
+												<div className="row">
+													<div className="col-lg-12">
+														<div className="input-area">
+															<label htmlFor="c-name" style={label}>Full Name</label>
+															<input id="c-name" type="text" placeholder="Enter your name" value={form.name} onChange={(e) => set("name", e.target.value)} />
+															{errors.name && <small style={error}>{errors.name}</small>}
+														</div>
+													</div>
+													<div className="col-lg-6 col-md-6">
+														<div className="input-area">
+															<label htmlFor="c-mobile" style={label}>Mobile Number</label>
+															<input id="c-mobile" type="tel" placeholder="Enter your contact number" value={form.mobile} onChange={(e) => set("mobile", e.target.value)} />
+															{errors.mobile && <small style={error}>{errors.mobile}</small>}
+														</div>
+													</div>
+													<div className="col-lg-6 col-md-6">
+														<div className="input-area">
+															<label htmlFor="c-email" style={label}>Email Address</label>
+															<input id="c-email" type="email" placeholder="Enter your email address" value={form.email} onChange={(e) => set("email", e.target.value)} />
+															{errors.email && <small style={error}>{errors.email}</small>}
+														</div>
+													</div>
+													<div className="col-lg-12">
+														<div className="input-area">
+															<span style={groupLabel} id="c-type">Your Enquiry</span>
+															<div role="radiogroup" aria-labelledby="c-type" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+																{enquiryTypes.map((t) => {
+																	const active = form.type === t
+																	return (
+																		<button
+																			type="button"
+																			key={t}
+																			role="radio"
+																			aria-checked={active}
+																			onClick={() => set("type", t)}
+																			style={{
+																				padding: "9px 18px",
+																				borderRadius: 999,
+																				border: "1px solid " + (active ? "#FFBA00" : "#cfcfcf"),
+																				background: active ? "#FFBA00" : "#fff",
+																				color: "#1A1719",
+																				fontWeight: active ? 700 : 500,
+																				cursor: "pointer",
+																			}}
+																		>
+																			{t}
+																		</button>
+																	)
+																})}
+															</div>
+														</div>
+													</div>
+													<div className="col-lg-12">
+														<div className="input-area">
+															<label htmlFor="c-message" style={label}>Message</label>
+															<textarea id="c-message" rows={4} placeholder="Tell us how we can help." value={form.message} onChange={(e) => set("message", e.target.value)} />
+															{errors.message && <small style={error}>{errors.message}</small>}
+														</div>
+													</div>
+													<div className="col-lg-12">
+														<div className="space24" />
+														{status === "error" && <small style={error}>We could not send your enquiry. Please try again.</small>}
+														<div className="input-area text-end">
+															<button type="submit" className="vl-btn1" disabled={status === "sending"}>
+																{status === "sending" ? "Sending…" : "Send Enquiry"}
+															</button>
+														</div>
+													</div>
 												</div>
-											</div>
-											<div className="col-lg-6 col-md-6">
-												<div className="input-area">
-													<input type="text" placeholder="Phone" />
-												</div>
-											</div>
-											<div className="col-lg-12 col-md-6">
-												<div className="input-area">
-													<input type="email" placeholder="Email" />
-												</div>
-											</div>
-											<div className="col-lg-12 col-md-6">
-												<div className="input-area">
-													<input type="text" placeholder="Subjects" />
-												</div>
-											</div>
-											<div className="col-lg-12">
-												<div className="input-area">
-													<textarea placeholder="Message" />
-												</div>
-											</div>
-											<div className="col-lg-12">
-												<div className="space24" />
-												<div className="input-area text-end">
-													<button type="submit" className="vl-btn1">Submit Now</button>
-												</div>
-											</div>
-										</div>
+											</form>
+										)}
 									</div>
 								</div>
 							</div>
 						</div>
 					</div>
-					{/*===== CONTACT AREA ENDS =======*/}
-					{/*===== CONTACT AREA STARTS =======*/}
+					{/*===== CONTACT FORM ENDS =======*/}
+					{/*===== CONTACT DETAILS STARTS =======*/}
 					<div className="contact2-bg-section">
 						<div className="img1">
 							<img src="/assets/img/all-images/contact/contact-img1.png" alt="" className="contact-img1" />
@@ -91,9 +181,9 @@ export default function Contact() {
 													<img src="/assets/img/icons/mail1.svg" alt="" />
 												</div>
 												<div className="text">
-													<h5>Our Email</h5>
+													<h5>Email</h5>
 													<div className="space14" />
-													<Link href="/maito:eventify@gmail.com">eventify@gmail.com</Link>
+													<a href={`mailto:${EMAIL}`}>{EMAIL}</a>
 												</div>
 											</div>
 											<div className="space18" />
@@ -102,9 +192,9 @@ export default function Contact() {
 													<img src="/assets/img/icons/location1.svg" alt="" />
 												</div>
 												<div className="text">
-													<h5>our location</h5>
+													<h5>Location</h5>
 													<div className="space14" />
-													<Link href="/#">1800 Abbot Kinney</Link>
+													<Link href="/#">{LOCATION}</Link>
 												</div>
 											</div>
 										</div>
@@ -115,20 +205,20 @@ export default function Contact() {
 													<img src="/assets/img/icons/phn1.svg" alt="" />
 												</div>
 												<div className="text">
-													<h5>Call/Message</h5>
+													<h5>Telephone / WhatsApp</h5>
 													<div className="space14" />
-													<Link href="/tel:+11234567890">+1 123 456 7890</Link>
+													<a href={`tel:${PHONE}`}>{PHONE}</a>
 												</div>
 											</div>
 											<div className="space18" />
 											<div className="contact-boxarea" data-aos="zoom-in" data-aos-duration={1200}>
 												<div className="icons">
-													<img src="/assets/img/icons/instagram.svg" alt="" />
+													<img src="/assets/img/icons/clock1.svg" alt="" />
 												</div>
 												<div className="text">
-													<h5>Instagram</h5>
+													<h5>Working Hours</h5>
 													<div className="space14" />
-													<Link href="/#">eneventify.eve</Link>
+													<Link href="/#">{HOURS}</Link>
 												</div>
 											</div>
 										</div>
@@ -138,66 +228,16 @@ export default function Contact() {
 						</div>
 						<div className="mapouter">
 							<div className="gmap_canvas">
-								<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d4506257.120552435!2d88.67021924228865!3d21.954385721237916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1704088968016!5m2!1sen!2sbd" width={600} height={450} style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+								{/* Map centred on Kuwait – replace the q= value with your exact address when you have it */}
+								<iframe src="https://www.google.com/maps?q=Kuwait&output=embed" width={600} height={450} style={{ border: 0 }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
 							</div>
 						</div>
 					</div>
 					<div className="space100 d-lg-block d-none" />
 					<div className="space50 d-lg-none d-block" />
-					{/*===== CONTACT AREA ENDS =======*/}
-					{/*===== CTA AREA STARTS =======*/}
-					<div className="cta1-section-area d-lg-block d-block">
-						<div className="container">
-							<div className="row">
-								<div className="col-lg-10 m-auto">
-									<div className="cta1-main-boxarea">
-										<div className="timer-btn-area">
-										<Countdown />
-											<div className="btn-area1">
-												<Link href="/pricing-plan" className="vl-btn1">Buy Ticket</Link>
-											</div>
-										</div>
-										<ul>
-											<li>
-												<Link href="/#"><img src="/assets/img/icons/calender1.svg" alt="" />30 January 2025 - 6pm to 11:30pm</Link>
-											</li>
-											<li className="m-0">
-												<Link href="/#"><img src="/assets/img/icons/location1.svg" alt="" />Secret Location In The UK</Link>
-											</li>
-										</ul>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-					{/*===== CTA AREA ENDS =======*/}
-					{/*===== CTA AREA STARTS =======*/}
-					<div className="cta1-section-area d-lg-none d-block">
-						<div className="container">
-							<div className="row">
-								<div className="col-lg-10 m-auto">
-									<div className="cta1-main-boxarea">
-										<div className="timer-btn-area">
-										<Countdown />
-											<div className="btn-area1">
-												<Link href="/pricing-plan" className="vl-btn1">Buy Ticket</Link>
-											</div>
-										</div>
-										<ul>
-											<li>
-												<Link href="/#"><img src="/assets/img/icons/calender1.svg" alt="" />30 January 2025 - 6pm to 11:30pm</Link>
-											</li>
-											<li className="m-0">
-												<Link href="/#"><img src="/assets/img/icons/location1.svg" alt="" />Secret Location In The UK</Link>
-											</li>
-										</ul>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
+					{/*===== CONTACT DETAILS ENDS =======*/}
+					
 				</div>
-
 			</Layout>
 		</>
 	)
