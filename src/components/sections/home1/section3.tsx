@@ -33,9 +33,15 @@ const programmes = [
 	},
 ]
 
+const styles = `
+.programme-grid .tabs-widget-boxarea { height: 100%; margin: 0; }
+.programme-grid .tabs-widget-boxarea .content-area { padding-top: 20px; }
+`
+
 export default function Section3() {
 	return (
 		<>
+			<style>{styles}</style>
 			<div className="event1-section-area sp1">
 				<div className="container">
 					<div className="row">
@@ -56,44 +62,39 @@ export default function Section3() {
 							{/* tab-content / tab-pane wrappers are kept (without the day tabs) because the template's card styles are scoped to them */}
 							<div className="tab-content">
 								<div className="tab-pane fade show active">
-							{programmes.map((p, i) => (
-								<div key={p.title}>
-									<div className="tabs-widget-boxarea" data-aos="fade-up" data-aos-duration={800 + i * 150}>
-										<div className="row align-items-center">
-											<div className="col-lg-4">
-												<div className="img1">
-													<img
-														src={p.image}
-														alt={p.title}
-														style={{ width: "100%", height: 240, objectFit: "cover", borderRadius: 8, objectPosition: p.focus ?? "center" }}
-													/>
-												</div>
-											</div>
-											<div className="col-lg-8">
-												<div className="content-area">
-													<ul>
-														<li>
-															<Link href="/event"><img src="/assets/img/icons/calender1.svg" alt="" /> {p.period}</Link>
-														</li>
-													</ul>
-													<div className="space20" />
-													<Link href="/event" className="head">{p.title}</Link>
-													<div className="space16" />
-													<p>{p.text}</p>
-													<div className="space32" />
-													<div className="btn-area1">
-														<Link href="/event" className="vl-btn1">{p.button}</Link>
+									<div className="row g-4 programme-grid">
+										{programmes.map((p, i) => (
+											<div className="col-lg-6 col-md-6" key={p.title}>
+												<div className="tabs-widget-boxarea" data-aos="fade-up" data-aos-duration={800 + i * 150}>
+													<div className="img1">
+														<img
+															src={p.image}
+															alt={p.title}
+															style={{ width: "100%", height: 260, objectFit: "cover", borderRadius: 8, objectPosition: p.focus ?? "center" }}
+														/>
+													</div>
+													<div className="content-area">
+														<ul>
+															<li>
+																<Link href="/event"><img src="/assets/img/icons/calender1.svg" alt="" /> {p.period}</Link>
+															</li>
+														</ul>
+														<div className="space20" />
+														<Link href="/event" className="head">{p.title}</Link>
+														<div className="space16" />
+														<p>{p.text}</p>
+														<div className="space32" />
+														<div className="btn-area1">
+															<Link href="/event" className="vl-btn1">{p.button}</Link>
+														</div>
 													</div>
 												</div>
 											</div>
-										</div>
+										))}
 									</div>
-									<div className="space30" />
-								</div>
-							))}
 								</div>
 							</div>
-							<p style={{ textAlign: "center", fontStyle: "italic" }}>
+							<p style={{ textAlign: "center", fontStyle: "italic", marginTop: 30 }}>
 								*Programme periods are indicative. Exact event dates, times and venues will be announced separately.
 							</p>
 						</div>

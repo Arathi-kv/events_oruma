@@ -1,9 +1,38 @@
 import Link from "@/components/common/Link"
 
+const styles = `
+.hero1-section-area { position: relative; overflow: hidden; }
+.hero1-section-area .bg1 { position: absolute; inset: 0; z-index: 0; }
+.hero1-section-area .bg1 .header-bg1 {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	display: block;
+}
+.hero1-section-area .container { position: relative; z-index: 1; }
+
+@media (min-width: 1400px) {
+	.hero1-section-area { min-height: 820px; }
+}
+@media (min-width: 1700px) {
+	.hero1-section-area { min-height: 940px; }
+}
+@media (min-width: 2000px) {
+	.hero1-section-area { min-height: 1080px; }
+}
+	@media (min-width: 2000px) {
+	.hero1-section-area { min-height: 1080px; }
+}
+@media (min-width: 2500px) {
+	.hero1-section-area { min-height: 1300px; }
+}
+`
+
 export default function Section1() {
 	return (
-		
 		<>
+			<style>{styles}</style>
 
 			<div className="hero1-section-area">
 				<div className="bg1">
